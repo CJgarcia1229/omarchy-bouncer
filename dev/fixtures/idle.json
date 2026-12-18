@@ -1,0 +1,94 @@
+{
+  "version": "0.1.0",
+  "now": 1797000000.0,
+  "timezone": "UTC",
+  "ver": 1234,
+  "config_error": null,
+  "tick_error": null,
+  "machines": {
+    "workstation": {
+      "type": "local",
+      "os": "linux",
+      "reachable": true,
+      "note": null,
+      "mem": {
+        "basis": "ram",
+        "total_gb": 62,
+        "used_gb": 9.4,
+        "cap_gb": 54,
+        "reserved_gb": 0,
+        "unmanaged_gb": 9.4,
+        "free_gb": 44.6
+      },
+      "cpu": {
+        "count": 16,
+        "cap": 12,
+        "base": 12,
+        "reserved": 0,
+        "load": [
+          0.4,
+          0.5,
+          0.6
+        ]
+      },
+      "gpus": [
+        {
+          "id": "gpu0",
+          "name": "NVIDIA GeForce RTX 4070",
+          "total_mb": 12282,
+          "used_mb": 612,
+          "util": 1,
+          "holders": [],
+          "shared": false
+        }
+      ],
+      "slots": {},
+      "disks": {
+        "/": 120.5
+      },
+      "disk_gates": {
+        "/": 20
+      },
+      "psi": {
+        "some10": 0.0,
+        "full10": 0.0
+      },
+      "holds": [],
+      "pause_trigger": {
+        "active": false,
+        "what": null,
+        "since": null,
+        "quiet_since": 1796996400.0
+      },
+      "holders": [],
+      "unmanaged_top": [],
+      "link": {
+        "mode": "local",
+        "node_version": "0.1.0",
+        "last_sync_at": 1797000000.0,
+        "state_age_s": 0.4,
+        "errors": []
+      }
+    }
+  },
+  "lanes": {
+    "claude": {
+      "cap": 1,
+      "used": 0
+    },
+    "codex": {
+      "cap": 2,
+      "used": 0
+    }
+  },
+  "usage": {
+    "claude_blocked_until": null,
+    "claude_note": null,
+    "codex": null
+  },
+  "manual_holds": [],
+  "running": [],
+  "queue": [],
+  "recent": [],
+  "peaks": {}
+}

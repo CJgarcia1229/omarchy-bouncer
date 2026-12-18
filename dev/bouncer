@@ -1,0 +1,58 @@
+#!/usr/bin/env python3
+"""A tiny stand-in for the `bouncer` CLI, for developing the plugin without a daemon.
+
+Fixture choice: $BOUNCER_FIXTURE, else the first line of dev/.fixture, else "busy".
+Special fixtures: "down" (daemon not running) and "slow" (hangs, to test the timeout).
+Timestamps in a fixture are shifted so they are relative to the present.
+Mutating commands are appended to $BOUNCER_FAKE_LOG (default: dev/.calls.log).
+"""
+import json, os, sys, time
+
+here = os.path.dirname(os.path.abspath(__file__))
+args = sys.argv[1:]
+
+def fixture_name():
+    name = os.environ.get("BOUNCER_FIXTURE", "").strip()
+    if not name:
+        try:
+            name = open(os.path.join(here, ".fixture")).read().strip()
+        except OSError:
+            name = ""
+    return name or "busy"
+
+TIME_KEYS = {"now", "eta", "since", "quiet_since", "set_at", "resets_at", "last_sync_at"}
+
+def shift(node, delta):
+    if isinstance(node, dict):
+        return {k: (v + delta if (k in TIME_KEYS or k.endswith("_at")) and isinstance(v, (int, float)) and v else shift(v, delta))
+                for k, v in node.items()}
+    if isinstance(node, list):
+        return [shift(v, delta) for v in node]
+    return node
+
+def log_call():
+    path = os.environ.get("BOUNCER_FAKE_LOG") or os.path.join(here, ".calls.log")
+    with open(path, "a") as f:
+        f.write(json.dumps(args) + "\n")
+
+if args[:1] == ["status"]:
+    status_log = os.environ.get("BOUNCER_STATUS_LOG")
+    if status_log:
+        with open(status_log, "a") as f:
+            f.write(f"{time.time():.3f} {json.dumps(args)}\n")
+    name = fixture_name()
+    if name == "down":
+        sys.stderr.write("bouncer: cannot connect to the broker at /run/user/1000/bouncer.sock: connection refused\n")
+        sys.exit(1)
+    if name == "slow":
+        time.sleep(60)
+    data = json.load(open(os.path.join(here, "fixtures", name + ".json")))
+    data = shift(data, time.time() - data["now"])
+    json.dump(data, sys.stdout, indent=2)
+    print()
+elif args[:1] in (["hold"], ["release"], ["cancel"], ["gui"]):
+    log_call()
+    print("ok (fake bouncer: " + " ".join(args) + ")")
+else:
+    sys.stderr.write("fake bouncer: unsupported: " + " ".join(args) + "\n")
+    sys.exit(2)

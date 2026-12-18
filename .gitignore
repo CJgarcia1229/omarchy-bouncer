@@ -1,0 +1,13 @@
+dev/.fixture
+dev/.calls.log
+*.log
+node_modules/
+
+# Local credentials
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx

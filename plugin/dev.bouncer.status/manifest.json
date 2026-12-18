@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "dev.bouncer.status",
+  "name": "Bouncer",
+  "version": "0.1.0",
+  "author": "Bouncer contributors",
+  "description": "Compute broker status for shared machines: running jobs, the queue, holds, and per-machine memory",
+  "kinds": ["bar-widget"],
+  "entryPoints": { "barWidget": "BarWidget.qml" },
+  "barWidget": {
+    "displayName": "Bouncer",
+    "description": "Running and queued Bouncer jobs, with a popup per machine",
+    "category": "System",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}
